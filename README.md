@@ -27,7 +27,7 @@ The project focuses on identifying excessive permissions, enforcing least-privil
 
 ## 🏗️ Architecture & Technologies
 
-<img width="480" height="320" alt="architecture diagram" src="https://github.com/user-attachments/assets/1b5f1eb9-4c33-4e14-aaa1-29308801277b" />
+<img width="1536" height="1024" alt="Designer" src="https://github.com/user-attachments/assets/1d33364e-8151-4f71-8851-d74e4b8c0b78" />
 
 
 **AWS Services:** IAM | S3 | EC2 | CloudWatch | AWS Config | Lambda | CloudFormation
