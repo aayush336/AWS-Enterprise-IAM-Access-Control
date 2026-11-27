@@ -27,6 +27,9 @@ The project focuses on identifying excessive permissions, enforcing least-privil
 
 ## 🏗️ Architecture & Technologies
 
+<img width="480" height="320" alt="architecture diagram" src="https://github.com/user-attachments/assets/1b5f1eb9-4c33-4e14-aaa1-29308801277b" />
+
+
 **AWS Services:** IAM | S3 | EC2 | CloudWatch | AWS Config | Lambda | CloudFormation
 
 Three enterprise IAM roles were configured:
