@@ -1,0 +1,56 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListAllS3Buckets",
+      "Effect": "Allow",
+      "Action": "s3:ListAllMyBuckets",
+      "Resource": "*"
+    },
+    {
+      "Sid": "ListRequiredBucketObjects",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": [
+        "arn:aws:s3:::analytics-report-bucket-<ACCOUNT_ID>",
+        "arn:aws:s3:::legacy-developer-bucket-<ACCOUNT_ID>"
+      ]
+    },
+    {
+      "Sid": "ReadAnalystTaggedObjects",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::legacy-developer-bucket-<ACCOUNT_ID>/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ExistingObjectTag/Role": "analyst"
+        }
+      }
+    },
+    {
+      "Sid": "UploadAnalystTaggedObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:PutObjectTagging"
+      ],
+      "Resource": "arn:aws:s3:::legacy-developer-bucket-<ACCOUNT_ID>/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:RequestObjectTag/Role": "analyst"
+        }
+      }
+    },
+    {
+      "Sid": "ReadApprovedAnalyticsReports",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::analytics-report-bucket-<ACCOUNT_ID>/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ExistingObjectTag/Stage": "ObfuscatedReportReady"
+        }
+      }
+    }
+  ]
+}
