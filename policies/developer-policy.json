@@ -1,0 +1,58 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListAllS3Buckets",
+      "Effect": "Allow",
+      "Action": "s3:ListAllMyBuckets",
+      "Resource": "*"
+    },
+    {
+      "Sid": "ListLegacyDeveloperBucketObjects",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::legacy-developer-bucket-<ACCOUNT_ID>"
+    },
+    {
+      "Sid": "S3DeveloperGetObjectsByRole",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::legacy-developer-bucket-<ACCOUNT_ID>/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ExistingObjectTag/Role": "developer"
+        }
+      }
+    },
+    {
+      "Sid": "S3DeveloperUploadObjectsByRole",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:PutObjectTagging"
+      ],
+      "Resource": "arn:aws:s3:::legacy-developer-bucket-<ACCOUNT_ID>/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:RequestObjectTag/Role": "developer"
+        }
+      }
+    },
+    {
+      "Sid": "Ec2MonitorAccess",
+      "Effect": "Allow",
+      "Action": "ec2:Describe*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudWatchReadAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:Describe*",
+        "cloudwatch:Get*",
+        "cloudwatch:List*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
